@@ -1,0 +1,258 @@
+/* --- 1. GLOBAL VARIABLES & FONT --- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+:root {
+    --primary: #4f46e5;      /* Modern Indigo */
+    --primary-hover: #4338ca;
+    --secondary: #10b981;    /* Emerald Green */
+    --accent: #f59e0b;       /* Coin Gold */
+    --bg-color: #f3f4f6;     /* Soft Light Gray */
+    --text-dark: #1f2937;
+    --text-light: #6b7280;
+    --card-bg: #ffffff;
+    --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --shadow-hover: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-dark);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* --- 2. SMOOTH PAGE ANIMATIONS --- */
+/* This makes pages slide up and fade in when the JS removes the "hidden" class */
+@keyframes fadeSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+section:not(.hidden) {
+    animation: fadeSlideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* --- 3. NAVIGATION BAR (GLASSMORPHISM) --- */
+nav#main-nav {
+    background: rgba(31, 41, 55, 0.95) !important; /* Dark slate */
+    backdrop-filter: blur(10px);
+    padding: 15px 5%;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: var(--shadow-sm);
+}
+
+nav h1 {
+    font-weight: 700;
+    letter-spacing: 1px;
+    background: linear-gradient(to right, #60a5fa, #a78bfa);
+    -webkit-background-clip: text;
+    background-clip: text; /* 👈 Add this line! */
+    -webkit-text-fill-color: transparent;
+}
+
+.nav-links button {
+    transition: all 0.3s ease;
+    font-size: 1rem;
+    position: relative;
+}
+
+.nav-links button:hover {
+    color: #60a5fa !important;
+    transform: translateY(-2px);
+}
+
+.nav-links button.active {
+    color: #60a5fa !important;
+}
+
+.nav-links button.active::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: #60a5fa;
+    border-radius: 2px;
+}
+
+/* --- 4. BUTTONS & INPUTS (MICRO-INTERACTIONS) --- */
+.action-btn {
+    transition: all 0.3s ease !important;
+    box-shadow: var(--shadow-sm);
+    letter-spacing: 0.5px;
+}
+
+.action-btn:hover {
+    transform: translateY(-3px) !important;
+    box-shadow: var(--shadow-lg) !important;
+    filter: brightness(1.1);
+}
+
+.action-btn:active {
+    transform: translateY(1px) !important;
+}
+
+input[type="text"], input[type="email"] {
+    background-color: #f9fafb;
+    border: 2px solid #e5e7eb !important;
+    transition: all 0.3s ease;
+}
+
+input[type="text"]:focus, input[type="email"]:focus {
+    border-color: var(--primary) !important;
+    box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1) !important;
+    outline: none;
+    background-color: #ffffff;
+}
+
+/* --- 5. CARDS & DASHBOARD CONTAINERS --- */
+#auth-container, #user-dashboard, .profile-card, #home-section > div {
+    background: var(--card-bg) !important;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 20px !important;
+    box-shadow: var(--shadow-lg) !important;
+    transition: all 0.4s ease;
+}
+
+/* Hover effect specifically for directory profile cards */
+.profile-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover) !important;
+    border-color: rgba(79, 70, 229, 0.2);
+}
+
+/* Customizing the Tags inside the cards */
+.wallet-badge {
+    background: linear-gradient(135deg, #fef3c7, #fde68a) !important;
+    color: #d97706 !important;
+    border: 1px solid #fcd34d;
+    box-shadow: 0 2px 4px rgba(245, 158, 11, 0.1);
+}
+
+.match-badge {
+    display: inline-block;
+    animation: pulseMatch 2s infinite;
+}
+
+@keyframes pulseMatch {
+    0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.4); }
+    50% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(245, 158, 11, 0); }
+    100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+}
+
+/* --- 6. THE WALLET DASHBOARD UI --- */
+#wallet-balance {
+    background: linear-gradient(to right, #059669, #10b981);
+    -webkit-background-clip: text;
+    background-clip: text; /* 👈 Add this line! */
+    -webkit-text-fill-color: transparent;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.05);
+}
+#btn-start-browsing {
+    background: linear-gradient(135deg, var(--primary), #818cf8) !important;
+}
+
+/* --- 7. LAYOUT & SPACING --- */
+main {
+    padding: 40px 5%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.card-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.card-header h2 {
+    font-size: 2.5rem;
+    color: var(--primary);
+    font-weight: 700;
+}
+
+/* Search Box Layout */
+.search-box {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: var(--shadow-sm);
+    max-width: 700px;
+    margin: 0 auto 40px auto !important;
+}
+
+.search-box input {
+    font-size: 1.1rem !important;
+}
+
+/* Profile Grid - Makes cards sit side-by-side on big screens! */
+#profiles-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 25px;
+}
+
+/* --- 8. VIDEO OVERLAY POLISH --- */
+#video-overlay {
+    backdrop-filter: blur(8px); /* Blurs the website behind the video call */
+}
+
+#video-container {
+    border: 4px solid #374151;
+}
+
+/* --- Loading Spinner --- */
+#loading-spinner {
+    text-align: center;
+    font-size: 1.2rem;
+    color: var(--primary);
+    font-weight: 600;
+    margin: 40px 0;
+    animation: pulseText 1.5s infinite;
+}
+
+@keyframes pulseText {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+/* --- 9. TOAST NOTIFICATIONS --- */
+.toast {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    color: white;
+    padding: 15px 25px;
+    border-radius: 10px;
+    box-shadow: var(--shadow-lg);
+    z-index: 10000;
+    font-weight: 600;
+    transition: all 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+}
+.toast.hidden {
+    bottom: -100px;
+    opacity: 0;
+    transform: scale(0.9);
+}
+.toast.success { background: var(--secondary); }
+.toast.error { background: #e74c3c; }
+.toast.info { background: var(--primary); }

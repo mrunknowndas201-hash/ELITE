@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SkillSwap - Admin Dashboard</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f6f9; padding: 20px; }
+        .admin-container { max-width: 1000px; margin: 0 auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h1 { color: #e74c3c; border-bottom: 2px solid #eee; padding-bottom: 10px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background-color: #2c3e50; color: white; }
+        tr:hover { background-color: #f1f1f1; }
+        .delete-btn { background-color: #e74c3c; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; }
+        .delete-btn:hover { background-color: #c0392b; }
+    </style>
+</head>
+<body>
+
+    <div class="admin-container">
+        <h1>🔒 SkillSwap Admin Panel</h1>
+        <p>Welcome, Admin. Here you can view and delete all user profiles in the database.</p>
+        
+        <a href="index.html" style="display: inline-block; margin-bottom: 20px; color: #3498db; text-decoration: none; font-weight: bold;">← Back to Main Website</a>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Student Name</th>
+                    <th>Email</th>
+                    <th>Can Teach</th>
+                    <th>Wants to Learn</th>
+                    <th>Credits</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="admin-table-body">
+                <tr><td colspan="6" style="text-align:center;">Loading database...</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
+        import { getFirestore, collection, getDocs, doc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
+
+        // ⚠️ PASTE YOUR REAL FIREBASE KEYS HERE ⚠️
+        const firebaseConfig = {
+           apiKey: "AIzaSyAw6imAM9Lew9sfgzSIZh8jvjYN1dWb8uw", 
+           authDomain: "elite-ae7cd.firebaseapp.com",
+           projectId: "elite-ae7cd",
+           storageBucket: "elite-ae7cd.firebasestorage.app",
+           messagingSenderId:"571437620230",
+ appId: "1:571437620230:web:3d25b8f018d1a182283787",
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const profilesRef = collection(db, "profiles");
+
+        const tableBody = document.getElementById("admin-table-body");
+
+        // Function to load all users
+        async function loadUsers() {
+            tableBody.innerHTML = ""; // Clear table
+            const querySnapshot = await getDocs(profilesRef);
+            
+            if (querySnapshot.empty) {
+                tableBody.innerHTML = "<tr><td colspan='6' style='text-align:center;'>Database is empty.</td></tr>";
+                return;
+            }
+
+            querySnapshot.forEach((document) => {
+                let profile = document.data();
+                let row = `
+                    <tr>
+                        <td><strong>${profile.studentName}</strong></td>
+                        <td>${profile.studentEmail}</td>
+                        <td>${profile.canTeach}</td>
+                        <td>${profile.wantsToLearn}</td>
+                        <td>${profile.credits} 🪙</td>
+                        <td><button class="delete-btn" onclick="deleteUser('${document.id}')">Delete</button></td>
+                    </tr>
+                `;
+                tableBody.innerHTML += row;
+            });
+        }
+
+        // Make delete function globally available so the button can click it
+        window.deleteUser = async function(docId) {
+            let confirmDelete = confirm("🚨 WARNING: Are you sure you want to permanently delete this user?");
+            if (confirmDelete) {
+                await deleteDoc(doc(db, "profiles", docId));
+                alert("User deleted.");
+                loadUsers(); // Reload table
+            }
+        };
+
+        // Run when page loads
+        loadUsers();
+    </script>
+</body>
+</html>

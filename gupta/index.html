@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skill Swap Directory</title>
+    <script src="https://meet.jit.si/external_api.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav id="main-nav" style="display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; background: #2c3e50;">
+        <h1 style="color: white; margin: 0;">SkillSwap</h1>
+        <div class="nav-links" style="display: flex; flex-direction: row; gap: 20px; align-items: center;">
+            <button id="nav-home" class="active" style="background: none; color: white; border: none; font-weight: bold; cursor: pointer;">Home</button>
+            <button id="nav-login" style="background: none; color: #f1c40f; border: none; font-weight: bold; cursor: pointer;">My Account 🪙</button>
+            <button id="nav-directory" style="background: none; color: white; border: none; font-weight: bold; cursor: pointer;">Directory 🔍</button>
+            <button id="nav-contact" style="background: none; color: white; border: none; font-weight: bold; cursor: pointer;">Contact Us 📞</button>
+        </div>
+    </nav>
+
+    <main>
+        <section id="home-section">
+            <div style="text-align: center; padding: 50px 20px; background: white; border-radius: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+                <h1 style="font-size: 3rem; margin-bottom: 10px; color: #2c3e50;">Welcome to SkillSwap</h1>
+                <p style="font-size: 1.2rem; color: #555;">Trade your skills, earn credits, and learn something new today.</p>
+                <button onclick="document.getElementById('nav-login').click()" class="action-btn" style="background: #3498db; padding: 15px 30px; font-size: 1.2rem; margin-top: 20px; border: none; border-radius: 8px; color: white; cursor: pointer;">Get Started</button>
+            </div>
+        </section>
+
+        <section id="login-section" class="hidden">
+            <div id="auth-container" style="background: white; padding: 40px; border-radius: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); max-width: 450px; margin: 50px auto; text-align: center;">
+                <div style="display: flex; margin-bottom: 25px; border-bottom: 2px solid #eee;">
+                    <button id="tab-login" style="flex: 1; padding: 10px; background: none; border: none; font-size: 1.2rem; font-weight: bold; color: #3498db; border-bottom: 3px solid #3498db; cursor: pointer;">Log In</button>
+                    <button id="tab-signup" style="flex: 1; padding: 10px; background: none; border: none; font-size: 1.2rem; font-weight: bold; color: #7f8c8d; border-bottom: 3px solid transparent; cursor: pointer;">Sign Up</button>
+                </div>
+
+                <div id="login-box">
+                    <h2 style="color: #2c3e50; margin-top: 0;">Welcome Back</h2>
+                    <p style="color: #555; margin-bottom: 25px;">Enter your email to access your wallet.</p>
+                    <div style="display: flex; flex-direction: column; gap: 15px;">
+                        <input type="email" id="login-email" placeholder="e.g. alex@gmail.com" style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #ccc; font-size: 1rem; box-sizing: border-box;">
+                        <button id="login-btn" class="action-btn" style="background: #2ecc71; color: white; padding: 12px; border: none; border-radius: 8px; font-size: 1.1rem; font-weight: bold; cursor: pointer; width: 100%;">Log In</button>
+                    </div>
+                </div>
+
+                <div id="signup-box" class="hidden">
+                    <h2 style="color: #2c3e50; margin-top: 0;">Create Account</h2>
+                    <p style="color: #555; margin-bottom: 20px;">Join the directory and get 100 starting credits.</p>
+                    <div style="display: flex; flex-direction: column; gap: 12px; text-align: left;">
+                        <input type="text" id="student-name" placeholder="👤 Full Name" style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #ccc; box-sizing: border-box;">
+                        
+                        <input type="email" id="student-email" placeholder="✉️ Email" style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #ccc; box-sizing: border-box;">
+                        
+                        <input type="text" id="skill-teach" placeholder="💡 I can teach... (e.g. Python)" style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #ccc; box-sizing: border-box;">
+                        <input type="text" id="skill-learn" placeholder="🎯 I want to learn... (e.g. Spanish)" style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #ccc; box-sizing: border-box;">
+                        <button id="add-profile-btn" class="action-btn" style="background: #9b59b6; color: white; padding: 12px; border: none; border-radius: 8px; font-size: 1.1rem; font-weight: bold; cursor: pointer; width: 100%; margin-top: 5px;">Sign Up</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="dashboard-section" class="hidden">
+            <div id="user-dashboard" style="text-align: center; background: white; padding: 40px; border-radius: 15px; max-width: 500px; margin: 50px auto; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+                <h2 id="welcome-text" style="color: #2c3e50; margin-top: 0;">Welcome back!</h2>
+                
+                <div style="background: #f1fada; color: #558b2f; padding: 25px; border-radius: 15px; border: 2px solid #c5e1a5; margin: 20px auto; display: inline-block; width: 80%;">
+                    <h1 style="margin: 0; font-size: 3.5rem;" id="wallet-balance">-- 🪙</h1>
+                    <p style="margin: 5px 0 0 0; font-weight: bold; font-size: 1.2rem;">Available Credits</p>
+                </div>
+                
+                <p style="color: #555; margin-bottom: 25px;">Use your credits to book live video sessions.</p>
+                
+                <button id="btn-start-browsing" class="action-btn" style="background-color: #3498db; color: white; border: none; padding: 15px; border-radius: 8px; font-size: 1.2rem; cursor: pointer; font-weight: bold; width: 100%; margin-bottom: 15px;">
+                    🚀 Start Browsing Directory
+                </button>
+                
+                <button id="logout-btn" style="background: none; color: #e74c3c; border: none; text-decoration: underline; cursor: pointer; font-size: 1rem;">Log Out</button>
+            </div>
+        </section>
+
+        <section id="directory-section" class="hidden">
+            <div class="card-header">
+                <h2>Available Swaps</h2>
+                <p>Find a student who has the skills you need.</p>
+            </div>
+            
+            <div class="search-box" style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 25px;">
+                <input type="text" id="search-learn" placeholder="📚 I want to learn... (Finds teachers for you)">
+                <input type="text" id="search-teach" placeholder="🎓 I want to teach... (Finds students for you)">
+                <button id="search-btn" class="action-btn" style="background-color: #3498db; color: white; padding: 12px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; margin-top: 5px; transition: 0.2s;">
+                    Find Matches 🔍
+                </button>
+            </div>
+            
+            <div id="loading-spinner">Fetching profiles from the cloud... ☁️</div>
+            <div id="profiles-list"></div>
+        </section>
+
+        <section id="contact-section" class="hidden">
+            <div style="background: rgb(9, 139, 204); padding: 40px; border-radius: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); text-align: center; max-width: 600px; margin: 0 auto;">
+                <h2 style="color: #ebeef2; margin-top: 0;">Get in Touch 📞</h2>
+                <p style="color: #ebeef2; margin-bottom: 30px;">Have an issue with a swap or need account help? Contact the platform admin directly.</p>
+                <div style="background: #7e20d7; padding: 20px; border-radius: 10px; margin-bottom: 15px; border-left: 5px solid #3498db;">
+                    <h3 style="margin: 0 0 5px 0; color: #a7fa00;">✉️ Admin Email</h3>
+                    <p style="margin: 0; font-size: 1.2rem; color: #f18501; font-weight: bold;">mrguptabhai003@gmail.com</p>
+                </div>
+                <div style="background: #f8f9fa; padding: 20px; border-radius: 10px; border-left: 5px solid #2ecc71;">
+                    <h3 style="margin: 0 0 5px 0; color: #d9ff00;">📱 Admin Phone</h3>
+                    <p style="margin: 0; font-size: 1.2rem; color: #00ff6a; font-weight: bold;">+91 77359 23837</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <section id="video-overlay" class="hidden" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.95); z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+        <div class="video-header" style="text-align: center; color: white; margin-bottom: 10px;">
+            <h2>Live Mentorship Session 🔴</h2>
+            <p style="color: #f1c40f;">Escrow Active: 1 Credit Locked</p>
+        </div>
+        <div id="video-container" style="width: 90%; max-width: 900px; height: 60vh; background: black; border-radius: 15px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.5);"></div>
+        <button id="end-call-btn" class="action-btn" style="background-color: #e74c3c; color: white; padding: 15px 30px; border: none; border-radius: 8px; font-weight: bold; font-size: 1.1rem; cursor: pointer; margin-top: 20px; transition: 0.2s;">
+            End Call & Release Credit
+        </button>
+    </section>
+
+    <div id="incoming-call-overlay" class="hidden" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.85); z-index: 100000; display: flex; align-items: center; justify-content: center; backdrop-filter: blur(5px);">
+        <div style="background: white; padding: 40px; border-radius: 20px; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.5); max-width: 400px; width: 90%;">
+            <h2 style="margin-top: 0; color: #2c3e50; font-size: 2.2rem;">Incoming Call 📞</h2>
+            <p id="caller-name-display" style="font-size: 1.2rem; font-weight: bold; color: #3498db; margin-bottom: 25px;">Someone is calling you!</p>
+            <div style="display: flex; gap: 15px;">
+                <button id="accept-call-btn" class="action-btn" style="flex: 1; background: #2ecc71; color: white; padding: 15px; border: none; border-radius: 10px; font-weight: bold; font-size: 1.1rem; cursor: pointer;">Answer</button>
+                <button id="decline-call-btn" class="action-btn" style="flex: 1; background: #e74c3c; color: white; padding: 15px; border: none; border-radius: 10px; font-weight: bold; font-size: 1.1rem; cursor: pointer;">Decline</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
